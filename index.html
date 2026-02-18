@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Online - Sabor de Mãe</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>Sabor de Mãe</span>
+                </div>
+                <nav class="nav">
+                    <a href="#tapioca" class="nav-link">Tapioca</a>
+                    <a href="#salgados" class="nav-link">Salgados</a>
+                    <a href="#cuscuz" class="nav-link">Cuscuz</a>
+                    <a href="#hamburguer" class="nav-link">Hambúrgueres</a>
+                    <a href="#bebidas" class="nav-link">Bebidas</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="admin-btn" onclick="toggleAdminLogin()" title="Painel Administrativo">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="cart-btn" onclick="openCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Login Modal (Hidden by default) -->
+    <div id="adminLoginModal" class="admin-login-modal" style="display: none;">
+        <div class="admin-login-content">
+            <div class="admin-login-header">
+                <h3><i class="fas fa-lock"></i> Acesso Administrativo</h3>
+                <button class="close-login-btn" onclick="toggleAdminLogin()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="admin-login-body">
+                <p>Área restrita para gerenciamento do cardápio</p>
+                <div class="login-form">
+                    <input type="password" id="adminPassword" class="login-input" placeholder="Digite a senha de acesso">
+                    <button class="login-btn" onclick="login()">
+                        <i class="fas fa-sign-in-alt"></i> Entrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <h2>Bem-vindo ao Sabor de Mãe</h2>
+                <p>Os melhores sabores da culinária regional e internacional</p>
+            </div>
+        </section>
+
+        <section id="promocoes" class="menu-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-tag"></i> Promoções</h2>
+                <div class="promo-grid">
+                    <div class="promo-item">
+                        <div class="promo-badge">OFERTA</div>
+                        <h3>Combo Feliz</h3>
+                        <p>X-Burger + Refrigerante + Batata Frita</p>
+                        <div class="promo-price">
+                            <span class="original-price">R$ 45,90</span>
+                            <span class="current-price">R$ 32,90</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Combo Feliz', 'R$ 32,90')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                    <div class="promo-item">
+                        <div class="promo-badge">PROMOÇÃO</div>
+                        <h3>Tarde de Tapioca</h3>
+                        <p>2 Tapiocas + Suco Natural</p>
+                        <div class="promo-price">
+                            <span class="original-price">R$ 34,80</span>
+                            <span class="current-price">R$ 22,90</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Tarde de Tapioca', 'R$ 22,90')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                    <div class="promo-item">
+                        <div class="promo-badge">ESPECIAL</div>
+                        <h3>Fim de Semana</h3>
+                        <p>X-Tudo + Batata Grande + Refrigerante 600ml</p>
+                        <div class="promo-price">
+                            <span class="original-price">R$ 45,90</span>
+                            <span class="current-price">R$ 32,90</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('Fim de Semana', 'R$ 32,90')">
+                            <i class="fas fa-plus"></i> Adicionar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hamburguer" class="menu-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-burger"></i> Hambúrgueres</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/280x120/8B4513/ffffff?text=Hamb%C3%BArger" alt="Hambúrguer" class="item-food-img">
+                        </div>
+                        <div class="item-info">
+                            <h3>X-Burger</h3>
+                            <p>Pão, hambúrguer, queijo, alface, tomate, cebola</p>
+                            <span class="price">R$ 18,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('X-Burger', 'R$ 18,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/280x120/8B4513/ffffff?text=Hamb%C3%BArger" alt="Hambúrguer" class="item-food-img">
+                        </div>
+                        <div class="item-info">
+                            <h3>X-Bacon</h3>
+                            <p>Pão, hambúrguer, queijo, bacon, alface, tomate</p>
+                            <span class="price">R$ 22,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('X-Bacon', 'R$ 22,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/280x120/8B4513/ffffff?text=Hamb%C3%BArger" alt="Hambúrguer" class="item-food-img">
+                        </div>
+                        <div class="item-info">
+                            <h3>X-Tudo</h3>
+                            <p>Pão, 2 hambúrgueres, queijo, bacon, ovo, presunto, calabresa</p>
+                            <span class="price">R$ 28,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('X-Tudo', 'R$ 28,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/280x120/8B4513/ffffff?text=Hamb%C3%BArger" alt="Hambúrguer" class="item-food-img">
+                        </div>
+                        <div class="item-info">
+                            <h3>X-Frango</h3>
+                            <p>Pão, frango desfiado, queijo, milho, batata palha</p>
+                            <span class="price">R$ 20,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('X-Frango', 'R$ 20,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="salgados" class="menu-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-pizza-slice"></i> Salgados</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-pizza-slice"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Coxinha</h3>
+                            <p>Frango desfiado com massa crocante</p>
+                            <span class="price">R$ 6,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Coxinha', 'R$ 6,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-pizza-slice"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Pastel</h3>
+                            <p>Carne moída, queijo, palmito</p>
+                            <span class="price">R$ 7,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Pastel', 'R$ 7,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-pizza-slice"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Empada</h3>
+                            <p>Frango desfiado com requeijão</p>
+                            <span class="price">R$ 5,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Empada', 'R$ 5,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cuscuz" class="menu-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-bread-slice"></i> Cuscuz</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Cuscuz com Carne</h3>
+                            <p>Carne de sol, queijo coalho, manteiga</p>
+                            <span class="price">R$ 18,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Cuscuz com Carne', 'R$ 18,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Cuscuz com Frango</h3>
+                            <p>Frango desfiado, ovos, salsicha</p>
+                            <span class="price">R$ 16,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Cuscuz com Frango', 'R$ 16,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Cuscuz simples</h3>
+                            <p>Manteiga, queijo coalho</p>
+                            <span class="price">R$ 12,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Cuscuz simples', 'R$ 12,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tapioca" class="menu-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-cookie"></i> Tapiocas</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="tapioca de frango.jpg" alt="Tapioca" class="item-food-img">
+                        </div>
+                        <div class="item-info">
+                            <h3>Tapioca de Frango</h3>
+                            <p>Frango desfiado, queijo coalho, tomate</p>
+                            <span class="price">R$ 15,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Tapioca de Frango', 'R$ 15,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/280x120/8B4513/ffffff?text=Tapioca" alt="Tapioca" class="item-food-img">
+                        </div>
+                        <div class="item-info">
+                            <h3>Tapioca de Carne</h3>
+                            <p>Carne moida, queijo, ovo, calabresa</p>
+                            <span class="price">R$ 18,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Tapioca de Carne', 'R$ 18,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/280x120/8B4513/ffffff?text=Tapioca" alt="Tapioca" class="item-food-img">
+                        </div>
+                        <div class="item-info">
+                            <h3>Tapioca Doce</h3>
+                            <p>Chocolate, leite condensado, canela</p>
+                            <span class="price">R$ 12,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Tapioca Doce', 'R$ 12,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Espaçamento extra antes da seção de bebidas -->
+        <div style="height: 300px;"></div>
+
+        <section id="bebidas" class="menu-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-glass-water"></i> Bebidas</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-glass-water"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Refrigerante Lata</h3>
+                            <p>350ml</p>
+                            <span class="price">R$ 5,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Refrigerante Lata', 'R$ 5,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-glass-water"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Suco Natural</h3>
+                            <p>Laranja, limão, maracujá</p>
+                            <span class="price">R$ 8,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Suco Natural', 'R$ 8,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-glass-water"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Água Mineral</h3>
+                            <p>Sem gás, 500ml</p>
+                            <span class="price">R$ 3,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Água Mineral', 'R$ 3,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobremesa" class="menu-section">
+            <div class="container">
+                <h2 class="section-title"><i class="fas fa-ice-cream"></i> Sobremesas</h2>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-ice-cream"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Pudim de Leite</h3>
+                            <p>Leite condensado, açúcar</p>
+                            <span class="price">R$ 12,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Pudim de Leite', 'R$ 12,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-ice-cream"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Mousse de Chocolate</h3>
+                            <p>Chocolate, creme de leite</p>
+                            <span class="price">R$ 10,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Mousse de Chocolate', 'R$ 10,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-image">
+                            <i class="fas fa-ice-cream"></i>
+                        </div>
+                        <div class="item-info">
+                            <h3>Açaí na Tigela</h3>
+                            <p>Açaí, granola, leite em pó</p>
+                            <span class="price">R$ 15,90</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('Açaí na Tigela', 'R$ 15,90')">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3><i class="fas fa-utensils"></i> Sabor de Mãe</h3>
+                    <p>Os melhores sabores com qualidade e tradição</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-phone"></i>(83) 98136-3142</p>
+                    <p><i class="fas fa-whatsapp"></i>(83) 98136-3142</p>
+                </div>
+                <div class="footer-hours">
+                    <h4>Horário de Funcionamento</h4>
+                    <p>Quarta a Domingo: 17h - 23h</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Sabor de Mãe. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> Seu Carrinho</h2>
+            <div id="cartItems"></div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+            </div>
+            <div class="cart-actions">
+                <button class="clear-cart-btn" onclick="clearCart()">Limpar Carrinho</button>
+                <button class="checkout-btn" onclick="openPaymentModal()">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePaymentModal()">&times;</span>
+            <h2>Escolha a Forma de Pagamento</h2>
+            <div class="payment-options">
+                <div class="payment-option" onclick="selectPaymentMethod('pix')">
+                    <div class="payment-option-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>PIX</h3>
+                </div>
+                <div class="payment-option" onclick="selectPaymentMethod('cartao')">
+                    <div class="payment-option-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Cartão</h3>
+                    <p>Crédito ou Débito</p>
+                </div>
+            </div>
+            <div id="paymentDetails"></div>
+        </div>
+    </div>
+
+    <!-- Admin Section -->
+    <div id="adminSection" class="admin-section" style="display: none;">
+        <div class="container">
+            <div class="admin-content">
+                <div class="admin-header">
+                    <h2><i class="fas fa-cog"></i> Painel Administrativo - Sabor de Mãe</h2>
+                    <button class="admin-logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+                
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="switchTab('products')">Produtos</button>
+                    <button class="admin-tab" onclick="switchTab('drinks')">Bebidas</button>
+                    <button class="admin-tab" onclick="switchTab('desserts')">Sobremesas</button>
+                </div>
+                
+                <!-- Promoções Tab -->
+                <div id="promotionsTab" class="admin-tab-content">
+                    <div class="admin-card">
+                        <h3>Gerenciar Promoções</h3>
+                        <div class="promo-manager">
+                            <div class="promo-item-edit" data-promo-id="1">
+                                <div class="promo-header">
+                                    <input type="text" class="promo-badge-input" value="OFERTA" placeholder="Tipo da promoção">
+                                    <button class="remove-promo-btn" onclick="removePromo(1)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                                <input type="text" class="promo-title-input" value="Combo Feliz" placeholder="Título da promoção">
+                                <textarea class="promo-desc-input" placeholder="Descrição da promoção">X-Burger + Refrigerante + Batata Frita</textarea>
+                                <div class="promo-price-edit">
+                                    <input type="text" class="original-price-input" value="R$ 35,90" placeholder="Preço original">
+                                    <input type="text" class="current-price-input" value="R$ 24,90" placeholder="Preço promocional">
+                                </div>
+                            </div>
+                            <div class="promo-item-edit" data-promo-id="2">
+                                <div class="promo-header">
+                                    <input type="text" class="promo-badge-input" value="PROMOÇÃO" placeholder="Tipo da promoção">
+                                    <button class="remove-promo-btn" onclick="removePromo(2)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                                <input type="text" class="promo-title-input" value="Tarde de Tapioca" placeholder="Título da promoção">
+                                <textarea class="promo-desc-input" placeholder="Descrição da promoção">2 Tapiocas + Suco Natural</textarea>
+                                <div class="promo-price-edit">
+                                    <input type="text" class="original-price-input" value="R$ 34,80" placeholder="Preço original">
+                                    <input type="text" class="current-price-input" value="R$ 22,90" placeholder="Preço promocional">
+                                </div>
+                            </div>
+                            <div class="promo-item-edit" data-promo-id="3">
+                                <div class="promo-header">
+                                    <input type="text" class="promo-badge-input" value="ESPECIAL" placeholder="Tipo da promoção">
+                                    <button class="remove-promo-btn" onclick="removePromo(3)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                                <input type="text" class="promo-title-input" value="Fim de Semana" placeholder="Título da promoção">
+                                <textarea class="promo-desc-input" placeholder="Descrição da promoção">X-Tudo + Batata Grande + Refrigerante 600ml</textarea>
+                                <div class="promo-price-edit">
+                                    <input type="text" class="original-price-input" value="R$ 45,90" placeholder="Preço original">
+                                    <input type="text" class="current-price-input" value="R$ 32,90" placeholder="Preço promocional">
+                                </div>
+                            </div>
+                            <button class="add-promo-btn" onclick="addNewPromo()">
+                                <i class="fas fa-plus"></i> Adicionar Nova Promoção
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produtos Tab -->
+                <div id="productsTab" class="admin-tab-content" style="display: none;">
+                    <div class="admin-card">
+                        <h3>Gerenciar Produtos</h3>
+                        <div class="product-manager">
+                            <!-- Hambúrgueres -->
+                            <div class="product-category">
+                                <h4><i class="fas fa-burger"></i> Hambúrgueres</h4>
+                                <div class="product-list" id="hamburguer-list">
+                                    <!-- Products will be loaded here -->
+                                </div>
+                                <button class="add-product-btn" onclick="addNewProduct('hamburguer')">
+                                    <i class="fas fa-plus"></i> Adicionar Hambúrguer
+                                </button>
+                            </div>
+                            
+                            <!-- Tapiocas -->
+                            <div class="product-category">
+                                <h4><i class="fas fa-cookie"></i> Tapiocas</h4>
+                                <div class="product-list" id="tapioca-list">
+                                    <!-- Products will be loaded here -->
+                                </div>
+                                <button class="add-product-btn" onclick="addNewProduct('tapioca')">
+                                    <i class="fas fa-plus"></i> Adicionar Tapioca
+                                </button>
+                            </div>
+                            
+                            <!-- Salgados -->
+                            <div class="product-category">
+                                <h4><i class="fas fa-pizza-slice"></i> Salgados</h4>
+                                <div class="product-list" id="salgados-list">
+                                    <!-- Products will be loaded here -->
+                                </div>
+                                <button class="add-product-btn" onclick="addNewProduct('salgados')">
+                                    <i class="fas fa-plus"></i> Adicionar Salgado
+                                </button>
+                            </div>
+                            
+                            <!-- Cuscuz -->
+                            <div class="product-category">
+                                <h4><i class="fas fa-bread-slice"></i> Cuscuz</h4>
+                                <div class="product-list" id="cuscuz-list">
+                                    <!-- Products will be loaded here -->
+                                </div>
+                                <button class="add-product-btn" onclick="addNewProduct('cuscuz')">
+                                    <i class="fas fa-plus"></i> Adicionar Cuscuz
+                                </button>
+                            </div>
+                            
+                            <!-- Bebidas -->
+                            <div class="product-category">
+                                <h4><i class="fas fa-coffee"></i> Bebidas</h4>
+                                <div class="product-list" id="bebidas-list">
+                                    <!-- Products will be loaded here -->
+                                </div>
+                                <button class="add-product-btn" onclick="addNewProduct('bebida')">
+                                    <i class="fas fa-plus"></i> Adicionar Bebida
+                                </button>
+                            </div>
+                            
+                            <!-- Sobremesas -->
+                            <div class="product-category">
+                                <h4><i class="fas fa-ice-cream"></i> Sobremesas</h4>
+                                <button class="exit-tab-btn" onclick="closeAdmin()">
+                                    <i class="fas fa-times"></i> Sair
+                                </button>
+                                <div class="product-list" id="sobremesas-list">
+                                    <!-- Products will be loaded here -->
+                                </div>
+                                <button class="add-product-btn" onclick="addNewProduct('sobremesa')">
+                                    <i class="fas fa-plus"></i> Adicionar Sobremesa
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoginModal()">&times;</span>
+            <div class="login-form">
+                <h3><i class="fas fa-lock"></i> Acesso Administrativo</h3>
+                <p>Área restrita para gerenciamento do cardápio</p>
+                <input type="password" id="adminPasswordMain" class="login-input" placeholder="Digite a senha de acesso">
+                <button class="login-btn" onclick="loginFromMain()">
+                    <i class="fas fa-sign-in-alt"></i> Acessar Painel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
